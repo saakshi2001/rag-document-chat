@@ -1,6 +1,5 @@
 import os
 import hashlib
-import json
 import logging
 import uuid
 from datetime import datetime
@@ -10,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text, func
 from sqlalchemy.orm import Session
 
-from . import db, models, auth, rag, schemas, cache, llm, retrieval
+from . import db, models, auth, rag, schemas, cache, citations, llm, retrieval
 
 logging.basicConfig(
     level=logging.INFO,
@@ -23,8 +22,6 @@ app = FastAPI(
     description="Upload documents and ask questions grounded in your files.",
     version="1.0.0",
 )
-
-USE_PG_VECTOR = os.environ.get("USE_PG_VECTOR", "1") in ("1", "true", "True") and "postgres" in os.environ.get("DATABASE_URL", "")
 
 
 @app.middleware("http")
@@ -63,6 +60,7 @@ def startup():
         except Exception as exc:
             logger.warning("Could not create pgvector extension: %s", exc)
     db.Base.metadata.create_all(bind=db.engine)
+    db.add_missing_columns()
 
 
 def _chunk_to_source(chunk: retrieval.RetrievedChunk) -> schemas.SourceCitation:
@@ -74,6 +72,8 @@ def _chunk_to_source(chunk: retrieval.RetrievedChunk) -> schemas.SourceCitation:
         document_id=chunk.document_id,
         filename=chunk.filename,
         excerpt=excerpt,
+        content=chunk.content,
+        page=chunk.page,
         score=chunk.score,
     )
 
@@ -87,7 +87,14 @@ def health(db_session: Session = Depends(db.get_db)):
         db_ok = False
     redis_ok = cache.ping_redis()
     status = "healthy" if db_ok else "unhealthy"
-    return schemas.HealthResponse(status=status, database=db_ok, redis=redis_ok)
+    config = llm.get_config()
+    return schemas.HealthResponse(
+        status=status,
+        database=db_ok,
+        redis=redis_ok,
+        llm=llm.is_reachable(),
+        model=config.model if config else None,
+    )
 
 
 @app.post("/signup", response_model=schemas.Token)
@@ -157,42 +164,29 @@ def upload_file(
         if not extracted.strip():
             raise HTTPException(status_code=400, detail="Could not extract text from file.")
 
-        chunks = rag.chunk_text(extracted)
+        chunks = rag.chunk_document(extracted)
+        embeddings = rag.embed_texts([rag.with_title(file.filename, chunk.content) for chunk in chunks])
+
+        # One transaction, so a failure never leaves a half-indexed document behind.
         doc = models.Document(owner_id=current_user.id, filename=file.filename)
         db_session.add(doc)
+        db_session.flush()
+        db_session.add_all(
+            models.DocumentChunk(document_id=doc.id, content=chunk.content, page=chunk.page, embedding=embedding.tolist())
+            for chunk, embedding in zip(chunks, embeddings)
+        )
         db_session.commit()
         db_session.refresh(doc)
-
-        chunk_objs = []
-        chunk_ids = []
-        for content in chunks:
-            chunk = models.DocumentChunk(document_id=doc.id, content=content)
-            db_session.add(chunk)
-            db_session.commit()
-            db_session.refresh(chunk)
-            chunk_objs.append(chunk)
-            chunk_ids.append(chunk.id)
-
-        if USE_PG_VECTOR:
-            embeddings = rag.embed_texts([c.content for c in chunk_objs])
-            for chunk, emb in zip(chunk_objs, embeddings):
-                try:
-                    chunk.embedding = emb.tolist()
-                except Exception:
-                    chunk.embedding = json.dumps(emb.tolist())
-                db_session.add(chunk)
-            db_session.commit()
-        else:
-            rag.add_chunks_to_index([c.content for c in chunk_objs], chunk_ids)
+        cache.clear_user(current_user.id)
 
         logger.info(
             "request_id=%s upload doc_id=%s chunks=%s user_id=%s",
             request_id,
             doc.id,
-            len(chunk_objs),
+            len(chunks),
             current_user.id,
         )
-        return {"document_id": doc.id, "chunk_count": len(chunk_objs)}
+        return {"document_id": doc.id, "chunk_count": len(chunks)}
     finally:
         if os.path.exists(tmp):
             os.remove(tmp)
@@ -244,6 +238,7 @@ def delete_document(
     ).delete()
     db_session.delete(doc)
     db_session.commit()
+    cache.clear_user(current_user.id)
     return {"status": "deleted", "document_id": document_id}
 
 
@@ -264,10 +259,7 @@ def query(
     cached = cache.get_cached(cache_key)
     if cached:
         logger.info("request_id=%s cache hit", request_id)
-        return schemas.QueryResponse(
-            answer=cached["answer"],
-            sources=[schemas.SourceCitation(**s) for s in cached.get("sources", [])],
-        )
+        return schemas.QueryResponse(**cached)
 
     retrieved = retrieval.retrieve_chunks(
         db_session,
@@ -275,28 +267,21 @@ def query(
         query=req.query,
         document_ids=document_ids,
     )
-    if not retrieved and not USE_PG_VECTOR and rag._index is None:
+    if not retrieved and not db_session.query(models.Document.id).filter(
+        models.Document.owner_id == current_user.id
+    ).first():
         raise HTTPException(status_code=400, detail="No documents indexed yet")
 
-    sources = [_chunk_to_source(chunk) for chunk in retrieved]
-    context = "\n\n".join(chunk.content for chunk in retrieved)
-    answer = llm.generate_answer(req.query, context)
-    if answer is None:
-        answer = llm.fallback_answer(req.query, [chunk.content for chunk in retrieved])
-
-    payload = {
-        "answer": answer,
-        "sources": [
-            {
-                "chunk_id": source.chunk_id,
-                "document_id": source.document_id,
-                "filename": source.filename,
-                "excerpt": source.excerpt,
-                "score": source.score,
-            }
-            for source in sources
-        ],
-    }
-    cache.set_cached(cache_key, payload, ttl=300)
-    logger.info("request_id=%s query completed sources=%s", request_id, len(sources))
-    return schemas.QueryResponse(answer=answer, sources=sources)
+    generated = llm.generate_answer(req.query, llm.build_context(retrieved)) if retrieved else None
+    answered = generated is not None and not llm.is_not_found(generated)
+    if answered:
+        generated = citations.add_citations(citations.repair_decimals(generated, retrieved), retrieved)
+    response = schemas.QueryResponse(
+        answer=generated or llm.fallback_answer(req.query, [chunk.content for chunk in retrieved]),
+        sources=[_chunk_to_source(chunk) for chunk in retrieved],
+        answered=answered,
+    )
+    if generated is not None:   # a failed LLM call should be retried, not remembered
+        cache.set_cached(cache_key, response.dict(), ttl=300)
+    logger.info("request_id=%s query completed sources=%s", request_id, len(retrieved))
+    return response

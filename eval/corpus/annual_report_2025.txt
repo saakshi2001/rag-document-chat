@@ -1,0 +1,32 @@
+Halvorsen Robotics Annual Report 2025
+Financial year ended 31 December 2025
+
+Letter from the chief executive
+This was a year of steady growth in a difficult market. Revenue rose to 84.6 million euros from 71.2 million euros in 2024, and for the first time more than half of our sales came from outside the Nordic countries. We opened a third office, in Porto, in April, and we began shipping the HR-340 in June, two months later than planned because of a shortage of joint bearings. I would like to thank our 412 employees, 58 of whom joined during the year, for their patience and skill. Astrid Lunde, Chief Executive Officer.
+
+Financial summary
+All amounts are in millions of euros. Revenue was 84.6 in 2025 and 71.2 in 2024. Gross profit was 35.5 in 2025 and 28.5 in 2024. Operating profit was 9.3 in 2025 and 7.9 in 2024. Net profit was 6.8 in 2025 and 5.6 in 2024. Research and development spending was 12.1 in 2025 and 9.4 in 2024. Cash at year end was 18.7 in 2025 and 21.3 in 2024. The fall in cash is explained mainly by the 7.5 million euro investment in the second assembly hall at Tromsdal.
+
+Revenue by product line
+The HR-220 remained our largest product with revenue of 46.2 million euros. The HR-340 brought in 17.9 million euros in its first seven months on the market. Service contracts contributed 13.4 million euros. Spare parts and accessories contributed 7.1 million euros.
+
+Revenue by region
+Nordic countries: 38.9 million euros. Rest of Europe: 31.6 million euros. North America: 9.8 million euros. Asia-Pacific: 4.3 million euros. Asia-Pacific was the fastest-growing region, up 48 percent, although from a small base. North American revenue fell by 6 percent after a large automotive customer postponed an order into 2026.
+
+Operations
+We delivered 1,940 robot arms during the year, compared with 1,610 in 2024. On-time delivery slipped to 89 percent from 94 percent, which we attribute to the bearing shortage in the second quarter. We have since qualified a second bearing supplier, Moravec Precision of Brno, to reduce the risk of this happening again. Warranty claims fell to 1.8 percent of units shipped from 2.6 percent. The second assembly hall is expected to open in September 2026 and will raise annual capacity from 2,200 to 3,600 arms.
+
+People
+At year end we employed 412 people: 297 in Tromsdal, 71 in Leeds and 44 in Porto. Women made up 34 percent of employees and 40 percent of the senior management team. Voluntary staff turnover was 7.2 percent, down from 9.1 percent. Employee engagement in our yearly survey was 78 out of 100.
+
+Sustainability
+Greenhouse gas emissions from our own operations and purchased energy were 1,120 tonnes of carbon dioxide equivalent, a reduction of 16 percent. The Tromsdal site has run entirely on hydroelectric power since February. We took back 131 used arms for refurbishment under the Second Shift programme, and our target is 300 per year by 2028.
+
+Principal risks
+The main risks we monitor are supply of precision components, exchange rate movements against the US dollar, cyber security, and recruitment of software engineers. We hedge about 70 percent of expected dollar income for the next twelve months. In August a phishing attack gave an outsider access to one mailbox for four hours; no customer data was taken, and we introduced hardware security keys for all staff by October.
+
+Governance and dividend
+The board has seven members, five of whom are independent. The board met nine times during the year. Henrik Dahl succeeded Marit Oksnes as chair in May. The board proposes a dividend of 0.42 euros per share, compared with 0.35 euros for 2024. The annual general meeting will be held on 23 April 2026 in Tromsdal. The auditor is Fjordrevisjon, which has held the role since 2021.
+
+Outlook
+For 2026 we expect revenue between 96 and 102 million euros and an operating margin of about 12 percent. We plan to begin field trials of a mobile base for the HR-220 in the third quarter.

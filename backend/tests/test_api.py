@@ -1,6 +1,4 @@
-import pytest
-
-from backend.app import rag
+from backend.app import models
 
 
 class TestAuth:
@@ -123,15 +121,16 @@ class TestUpload:
         assert response.status_code == 400
         assert "Only PDF and TXT files allowed" in response.json()["detail"]
 
-    def test_upload_indexes_chunks_in_faiss(self, client, auth_headers):
+    def test_upload_stores_an_embedding_for_each_chunk(self, client, auth_headers, test_db):
         response = client.post(
             "/upload",
             files={"file": ("notes.txt", b"alpha beta gamma delta epsilon")},
             headers=auth_headers,
         )
         assert response.status_code == 200
-        assert rag._index is not None
-        assert rag._index.ntotal >= 1
+        chunks = test_db().query(models.DocumentChunk).all()
+        assert len(chunks) == response.json()["chunk_count"] == 1
+        assert len(chunks[0].embedding) == 384
 
 
 class TestDocuments:
@@ -355,7 +354,7 @@ class TestQuery:
             headers=auth_headers,
         )
         assert response.status_code == 200
-        assert response.json()["answer"] == "Paris is the capital."
+        assert response.json()["answer"] == "Paris is the capital [1]."
         assert len(response.json()["sources"]) >= 1
 
 

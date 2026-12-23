@@ -9,8 +9,9 @@ FastAPI service for document upload, vector indexing, and RAG query.
 | `main.py` | HTTP routes, orchestration |
 | `auth.py` | JWT + bcrypt |
 | `rag.py` | Text extraction, chunking, embeddings |
-| `retrieval.py` | pgvector / FAISS search |
-| `llm.py` | OpenAI answer generation |
+| `retrieval.py` | Hybrid vector + BM25 search |
+| `llm.py` | Prompt and answer generation |
+| `citations.py` | Matches answer sentences to passages |
 | `cache.py` | Redis query cache |
 
 ## Run with Docker

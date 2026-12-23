@@ -1,18 +1,35 @@
 import * as React from 'react'
-import { useNavigate } from 'react-router-dom'
 import { query, getDocuments, type DocumentSummary, type SourceCitation } from '../api'
+import Answer from '../components/Answer'
 
 interface ChatMessage {
   id: string
   question: string
   answer: string
+  answered: boolean
   sources: SourceCitation[]
 }
 
+/** The conversation survives moving between pages; it is cleared on logout or when the tab closes. */
+function loadMessages(): ChatMessage[] {
+  try {
+    return JSON.parse(sessionStorage.getItem('chat') || '[]')
+  } catch {
+    return []
+  }
+}
+
+const EXAMPLES = [
+  'What is the deadline for submitting expenses?',
+  'How long is the warranty, and what voids it?',
+  'Who is responsible for each action item?',
+]
+
 export default function Chat() {
-  const navigate = useNavigate()
   const [question, setQuestion] = React.useState('')
-  const [messages, setMessages] = React.useState<ChatMessage[]>([])
+  const [messages, setMessages] = React.useState<ChatMessage[]>(loadMessages)
+  const [pending, setPending] = React.useState<string | null>(null)
+  const threadEnd = React.useRef<HTMLDivElement>(null)
   const [loading, setLoading] = React.useState(false)
   const [documents, setDocuments] = React.useState<DocumentSummary[]>([])
   const [selectedDocumentIds, setSelectedDocumentIds] = React.useState<number[]>([])
@@ -30,6 +47,14 @@ export default function Chat() {
   React.useEffect(() => {
     loadDocuments()
   }, [])
+
+  React.useEffect(() => {
+    sessionStorage.setItem('chat', JSON.stringify(messages))
+  }, [messages])
+
+  React.useEffect(() => {
+    threadEnd.current?.scrollIntoView({ block: 'nearest' })
+  }, [messages, pending])
 
   const toggleDocument = (documentId: number) => {
     setSelectedDocumentIds((prev) =>
@@ -58,6 +83,7 @@ export default function Chat() {
     setError(null)
     const currentQuestion = question.trim()
     setQuestion('')
+    setPending(currentQuestion)
 
     try {
       const resp = await query(
@@ -70,6 +96,7 @@ export default function Chat() {
           id: `${Date.now()}`,
           question: currentQuestion,
           answer: resp.answer,
+          answered: resp.answered,
           sources: resp.sources ?? [],
         },
       ])
@@ -78,11 +105,8 @@ export default function Chat() {
       setQuestion(currentQuestion)
     } finally {
       setLoading(false)
+      setPending(null)
     }
-  }
-
-  const handleSourceClick = (documentId: number) => {
-    navigate(`/upload?document=${documentId}#doc-${documentId}`)
   }
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -142,13 +166,17 @@ export default function Chat() {
       </div>
 
       <div className="chat-thread">
-        {messages.length === 0 ? (
+        {messages.length === 0 && !pending ? (
           <div className="chat-placeholder">
             <p>Try asking:</p>
             <ul>
-              <li>What are the main topics in my document?</li>
-              <li>Summarize the key findings.</li>
-              <li>What does the document say about [topic]?</li>
+              {EXAMPLES.map((example) => (
+                <li key={example}>
+                  <button type="button" className="link-button" onClick={() => setQuestion(example)}>
+                    {example}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
         ) : (
@@ -158,36 +186,20 @@ export default function Chat() {
                 <span className="bubble-label">You</span>
                 <p>{message.question}</p>
               </div>
-              <div className="chat-bubble answer">
-                <span className="bubble-label">Answer</span>
-                <p>{message.answer}</p>
-                {message.sources.length > 0 && (
-                  <div className="source-list">
-                    <h4>Sources</h4>
-                    {message.sources.map((source) => (
-                      <button
-                        key={source.chunk_id}
-                        type="button"
-                        className="source-card source-card-interactive"
-                        onClick={() => handleSourceClick(source.document_id)}
-                        title={`Open ${source.filename}`}
-                      >
-                        <div className="source-meta">
-                          <strong>{source.filename}</strong>
-                          {source.score != null && (
-                            <span className="source-score">score {source.score.toFixed(3)}</span>
-                          )}
-                        </div>
-                        <p>{source.excerpt}</p>
-                        <span className="source-link-hint">View document →</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <Answer text={message.answer} answered={message.answered} sources={message.sources} />
             </article>
           ))
         )}
+        {pending && (
+          <article className="chat-message" aria-live="polite">
+            <div className="chat-bubble question">
+              <span className="bubble-label">You</span>
+              <p>{pending}</p>
+            </div>
+            <div className="chat-bubble answer thinking">Reading your documents…</div>
+          </article>
+        )}
+        <div ref={threadEnd} />
       </div>
 
       <div className="chat-composer">
@@ -199,7 +211,7 @@ export default function Chat() {
           disabled={loading}
         />
         <button onClick={handleAsk} disabled={!question.trim() || loading}>
-          {loading ? 'Searching...' : 'Ask'}
+          {loading ? 'Answering…' : 'Ask'}
         </button>
       </div>
       {error && <div className="error">{error}</div>}

@@ -25,7 +25,9 @@
 - **Full Docker stack** — Postgres, Redis, backend, frontend (nginx)
 - **Health checks** — `/health` + Docker healthchecks
 - **Document lifecycle** — list, upload, delete
-- **30 unit tests** — auth, upload, query, cache, isolation
+- **Measured accuracy** — 92% on 50 held-out questions with a free 3B model ([method](../eval/README.md))
+- **Hybrid search** — vectors plus BM25 keywords
+- **54 unit tests** — auth, upload, chunking, retrieval, citations, cache, isolation
 - **Error boundaries** — resilient React UI
 - **Clean UI/UX** — chat thread, source cards, empty states, health indicator
 
@@ -43,7 +45,6 @@
 
 ### Medium-term
 
-6. **Hybrid search** — combine vector + BM25 (full-text) for better recall
 7. **Re-ranking** — cross-encoder reranker on top-k candidates
 8. **Better PDF parsing** — pdfplumber or unstructured.io for tables/layout
 9. **E2E tests** — Playwright against Docker Compose stack
@@ -55,7 +56,6 @@
 12. **Dedicated vector DB** — Pinecone/Milvus when corpus exceeds pgvector comfort zone
 13. **Multi-modal** — image/chart extraction from PDFs
 14. **Admin dashboard** — usage analytics, user management
-15. **Self-hosted LLM** — Ollama/vLLM option for air-gapped deployments
 
 ---
 
@@ -72,8 +72,9 @@
 
 - **Synchronous upload** — large files block the request; should be async
 - **Single embedding model in-process** — memory-bound; needs worker pool at scale
-- **FAISS dev fallback** — not shared across replicas (Postgres path fixes this in Docker)
-- **No delete from vector index (FAISS)** — pgvector deletes are clean; FAISS rebuild needed
+- **Keyword search in-process** — reads all of a user's chunks per question; fine for thousands, not millions
+- **Whole-document questions** — "summarise this file" only sees the 8 best-matching passages
+- **No follow-up questions** — each question is answered on its own
 
 ### Fit for the use case
 
@@ -95,6 +96,5 @@ For a real production deployment serving thousands of users, I would prioritize:
 3. Create account → Upload a `.txt` or `.pdf`
 4. Go to Chat → Ask a question about the content
 5. Review answer + source citations
-6. (Optional) Set `OPENAI_API_KEY` for full LLM answers
 
-Without OpenAI, the app still works — it returns the most relevant excerpt as a fallback.
+Needs Ollama running with `qwen2.5:3b`. Without an LLM, the app still works — it returns the most relevant excerpt as a fallback.

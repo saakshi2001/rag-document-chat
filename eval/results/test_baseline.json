@@ -1,0 +1,475 @@
+{
+  "summary": {
+    "split": "test",
+    "model": "qwen2.5:3b",
+    "correct": 42,
+    "total": 50,
+    "accuracy": 0.84,
+    "ci95": [
+      0.715,
+      0.917
+    ],
+    "retrieval_hit_rate": 0.9,
+    "chunks_in_corpus": 12,
+    "mean_seconds": 11.95,
+    "by_type": {
+      "fact": "18/20",
+      "near-miss": "6/10",
+      "multi-fact": "5/6",
+      "cross-doc": "4/4",
+      "unanswerable": "9/10"
+    }
+  },
+  "results": [
+    {
+      "id": "test-01",
+      "type": "fact",
+      "question": "How many working days per year can an employee work from another country?",
+      "answer": "An employee can work from another country for up to 20 working days per calendar year.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 16.85
+    },
+    {
+      "id": "test-02",
+      "type": "fact",
+      "question": "How many weeks of parental leave does each new parent get at full pay?",
+      "answer": "Each new parent, including adoptive parents, is entitled to 18 weeks of parental leave at full pay.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 16.8
+    },
+    {
+      "id": "test-03",
+      "type": "fact",
+      "question": "What is the minimum password length at Halvorsen Robotics?",
+      "answer": "Based on the provided context, there is no specific information about the minimum password length at Halvorsen Robotics. The context does not mention anything related to password requirements or length.",
+      "correct": false,
+      "retrieved": false,
+      "seconds": 26.29
+    },
+    {
+      "id": "test-04",
+      "type": "fact",
+      "question": "By when must unused leave carried over from last year be used?",
+      "answer": "Unused leave carried over from last year must be used before March 31.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 12.76
+    },
+    {
+      "id": "test-05",
+      "type": "fact",
+      "question": "Who runs the external anonymous line for reporting concerns?",
+      "answer": "Cannot find in the uploaded documents.",
+      "correct": false,
+      "retrieved": false,
+      "seconds": 6.01
+    },
+    {
+      "id": "test-06",
+      "type": "fact",
+      "question": "What is the hotel cost cap per night in Zurich?",
+      "answer": "The hotel cost cap per night in Zurich is 230 euros.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 13.8
+    },
+    {
+      "id": "test-07",
+      "type": "fact",
+      "question": "How long is the notice period after probation?",
+      "answer": "The notice period after probation is three months.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 6.36
+    },
+    {
+      "id": "test-08",
+      "type": "fact",
+      "question": "What does a solid red status light mean on the HR-220?",
+      "answer": "A solid red status light on the HR-220 means a fault that requires a restart of the controller.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 14.9
+    },
+    {
+      "id": "test-09",
+      "type": "fact",
+      "question": "What is the part number of the HR-220 encoder battery?",
+      "answer": "The part number of the HR-220 encoder battery is B-3316.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 14.9
+    },
+    {
+      "id": "test-10",
+      "type": "fact",
+      "question": "Which error code on the HR-220 means the brake test failed?",
+      "answer": "E133",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 13.53
+    },
+    {
+      "id": "test-11",
+      "type": "fact",
+      "question": "Which organism dominated the algal blooms in Lake Verrin?",
+      "answer": "The cyanobacterium Dolichospermum dominated the algal blooms in Lake Verrin.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 20.29
+    },
+    {
+      "id": "test-12",
+      "type": "fact",
+      "question": "What is the maximum depth of Lake Verrin?",
+      "answer": "The maximum depth of Lake Verrin is 31 metres.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 11.06
+    },
+    {
+      "id": "test-13",
+      "type": "fact",
+      "question": "Who is the lead author of the Lake Verrin report?",
+      "answer": "The lead author of the Lake Verrin report is Dr Priya Raman.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 6.52
+    },
+    {
+      "id": "test-14",
+      "type": "fact",
+      "question": "For how many days in total was the bathing beach at Lake Verrin closed?",
+      "answer": "The bathing beach at Lake Verrin was closed for a total of 33 days.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 10.1
+    },
+    {
+      "id": "test-15",
+      "type": "fact",
+      "question": "Who became chair of the Halvorsen Robotics board in 2025?",
+      "answer": "Henrik Dahl became chair of the Halvorsen Robotics board in 2025.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 16.28
+    },
+    {
+      "id": "test-16",
+      "type": "fact",
+      "question": "What dividend per share does the board propose for 2025?",
+      "answer": "The board proposes a dividend of 0.42 euros per share for 2025.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 14.65
+    },
+    {
+      "id": "test-17",
+      "type": "fact",
+      "question": "What revenue does Halvorsen Robotics expect for 2026?",
+      "answer": "Halvorsen Robotics expects revenue between 96 and 102 million euros for 2026.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 14.03
+    },
+    {
+      "id": "test-18",
+      "type": "fact",
+      "question": "What is the hourly rate for work outside the scope of the Brightwell service agreement?",
+      "answer": "The hourly rate for work outside the scope of the Brightwell service agreement is 135 pounds.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 8.89
+    },
+    {
+      "id": "test-19",
+      "type": "fact",
+      "question": "Which country's law governs the service agreement?",
+      "answer": "The service agreement is governed by the law of England and Wales.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 5.6
+    },
+    {
+      "id": "test-20",
+      "type": "fact",
+      "question": "Who is the Customer's site contact in the service agreement?",
+      "answer": "Oliver Tranter, the plant engineering manager, is named as the Customer's site contact in the service agreement.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 13.53
+    },
+    {
+      "id": "test-21",
+      "type": "near-miss",
+      "question": "What is the maximum payload of the HR-340?",
+      "answer": "The maximum payload of the HR-340 is 14 kg including the gripper.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 11.68
+    },
+    {
+      "id": "test-22",
+      "type": "near-miss",
+      "question": "What torque should the HR-220 base bolts be tightened to?",
+      "answer": "The HR-220 base bolts should be tightened to 24 Nm. This information can be found in the installation section of the HR-220 Collaborative Robot Arm Operation and Maintenance Manual, revision D, under the \"Mounting the arm\" subsection.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 18.98
+    },
+    {
+      "id": "test-23",
+      "type": "near-miss",
+      "question": "How long should an HR-340 cool down after error E101?",
+      "answer": "For error E101 on an HR-340, the arm should cool for 35 minutes.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 8.32
+    },
+    {
+      "id": "test-24",
+      "type": "near-miss",
+      "question": "What is the controller air filter part number for the HR-340?",
+      "answer": "The controller air filter part number for the HR-340 is F-2207.",
+      "correct": false,
+      "retrieved": true,
+      "seconds": 15.08
+    },
+    {
+      "id": "test-25",
+      "type": "near-miss",
+      "question": "How long is the HR-220 warranty?",
+      "answer": "The HR-220 warranty period is 36 months from delivery or 12,000 operating hours, whichever comes first.",
+      "correct": false,
+      "retrieved": false,
+      "seconds": 12.91
+    },
+    {
+      "id": "test-26",
+      "type": "near-miss",
+      "question": "Can the HR-340 be mounted on a wall?",
+      "answer": "No, the HR-340 cannot be mounted on a wall according to the installation guidelines provided in the HR-340 Collaborative Robot Arm Operation and Maintenance Manual, revision B.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 6.58
+    },
+    {
+      "id": "test-27",
+      "type": "near-miss",
+      "question": "How often must the joint grease of the HR-340 be replaced?",
+      "answer": "The joint grease of the HR-340 is replaced every 10,000 operating hours or every three years, whichever comes first, using Kluber type 32 grease.",
+      "correct": false,
+      "retrieved": true,
+      "seconds": 4.62
+    },
+    {
+      "id": "test-28",
+      "type": "near-miss",
+      "question": "How many days did the low-oxygen period in Lake Verrin last in 2022?",
+      "answer": "The low-oxygen period in Lake Verrin lasted 44 days in 2022.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 5.56
+    },
+    {
+      "id": "test-29",
+      "type": "near-miss",
+      "question": "What was Halvorsen's operating profit in 2024?",
+      "answer": "Halvorsen's operating profit in 2024 was 7.9 million euros.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 7.61
+    },
+    {
+      "id": "test-30",
+      "type": "near-miss",
+      "question": "How quickly must an engineer be on site for a priority 1 fault?",
+      "answer": "Based on the provided context, there is no specific information regarding how quickly an engineer must be on site for a priority 1 fault. The context discusses various maintenance and operational procedures but does not mention the time frame for engineers to respond to priority 1 faults.",
+      "correct": false,
+      "retrieved": false,
+      "seconds": 9.55
+    },
+    {
+      "id": "test-31",
+      "type": "multi-fact",
+      "question": "What caused the fall in cash during 2025, and how much was invested?",
+      "answer": "The fall in cash during 2025 was mainly due to an investment of 7.5 million euros in the second assembly hall at Tromsdal.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 3.62
+    },
+    {
+      "id": "test-32",
+      "type": "multi-fact",
+      "question": "What sick pay does the company provide, and for how long?",
+      "answer": "The company provides full salary for the first twelve weeks of certified sickness in any rolling twelve-month period. For the following twelve weeks, the company pays 60 percent of salary for certified sickness.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 14.46
+    },
+    {
+      "id": "test-33",
+      "type": "multi-fact",
+      "question": "What share of the phosphorus load during the bloom season came from sediment and from the River Asker?",
+      "answer": "During the bloom season from July to September, sediment release contributed 58 percent of the phosphorus load, while the River Asker supplied 31 percent.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 14.43
+    },
+    {
+      "id": "test-34",
+      "type": "multi-fact",
+      "question": "How many employees worked in each Halvorsen office at year end?",
+      "answer": "At year end, Halvorsen Robotics employed 412 people in total. The distribution by office was as follows:\n\n- Tromsdal: 297 employees\n- Leeds: 71 employees\n- Porto: 44 employees",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 6.72
+    },
+    {
+      "id": "test-35",
+      "type": "multi-fact",
+      "question": "By how much did Halvorsen's net profit increase from 2024 to 2025?",
+      "answer": "Halvorsen's net profit increased from 2024 to 2025 by 2.0 million euros. This can be calculated by subtracting the net profit of 2024 (5.6 million euros) from the net profit of 2025 (6.8 million euros).",
+      "correct": false,
+      "retrieved": true,
+      "seconds": 11.38
+    },
+    {
+      "id": "test-36",
+      "type": "multi-fact",
+      "question": "What must the Customer pay to end the service agreement early without cause, and how much notice is needed?",
+      "answer": "The Customer must pay a termination fee equal to 20 percent of the fees remaining in the initial term to end the service agreement early without cause, and they need to give six months' notice.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 11.65
+    },
+    {
+      "id": "test-37",
+      "type": "cross-doc",
+      "question": "How much further can the HR-340 reach than the HR-220?",
+      "answer": "The HR-340 has a reach of 1,350 mm, while the HR-220 has a reach of 920 mm. Therefore, the HR-340 can reach 430 mm further than the HR-220.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 17.32
+    },
+    {
+      "id": "test-38",
+      "type": "cross-doc",
+      "question": "Compare the protection ratings of the HR-220 and the HR-340.",
+      "answer": "The protection rating for the HR-220 is IP54, while for the HR-340, it is IP65.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 11.92
+    },
+    {
+      "id": "test-39",
+      "type": "cross-doc",
+      "question": "How long does calibration take on each of the two robot arms?",
+      "answer": "Calibration for the HR-340 takes about eleven minutes, while for the HR-220, it takes about seven minutes.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 8.8
+    },
+    {
+      "id": "test-40",
+      "type": "cross-doc",
+      "question": "How many bolts of what size fix the base of the HR-220 and of the HR-340?",
+      "answer": "For the HR-220, four M8 bolts of grade 8.8 are used to fix the base. For the HR-340, six M10 bolts of grade 10.9 are used.",
+      "correct": true,
+      "retrieved": true,
+      "seconds": 13.85
+    },
+    {
+      "id": "test-41",
+      "type": "unanswerable",
+      "question": "What is the list price of the HR-220?",
+      "answer": "Based on the information provided in the HR-220 Collaborative Robot Arm Operation and Maintenance Manual, the maximum payload for the HR-220 is 6 kg including the gripper. However, the context does not provide the list price of the HR-220.",
+      "correct": true,
+      "retrieved": null,
+      "seconds": 16.31
+    },
+    {
+      "id": "test-42",
+      "type": "unanswerable",
+      "question": "How many vacation days do employees of Brightwell Foods receive?",
+      "answer": "Based on the information provided in the context, employees of Halvorsen Robotics receive 27 days of paid annual leave per calendar year. There is no information about vacation days for employees of Brightwell Foods.",
+      "correct": true,
+      "retrieved": null,
+      "seconds": 11.91
+    },
+    {
+      "id": "test-43",
+      "type": "unanswerable",
+      "question": "What does error code E199 mean?",
+      "answer": "Cannot find E199 in the provided context.",
+      "correct": true,
+      "retrieved": null,
+      "seconds": 7.79
+    },
+    {
+      "id": "test-44",
+      "type": "unanswerable",
+      "question": "What was the salary of Halvorsen's chief executive in 2025?",
+      "answer": "Based on the information provided in the context, Astrid Lunde was the Chief Executive Officer of Halvorsen Robotics in 2025, but their salary is not specified. The context provides financial and operational details but does not include the CEO's compensation details.",
+      "correct": true,
+      "retrieved": null,
+      "seconds": 11.85
+    },
+    {
+      "id": "test-45",
+      "type": "unanswerable",
+      "question": "What species of fish live in Lake Verrin?",
+      "answer": "Based on the provided context, there is no information about species of fish living in Lake Verrin. The context focuses on the lake's water quality issues, including oxygen levels, algal blooms, and phosphorus levels, but does not mention any fish species.",
+      "correct": true,
+      "retrieved": null,
+      "seconds": 9.78
+    },
+    {
+      "id": "test-46",
+      "type": "unanswerable",
+      "question": "What is the maximum payload of the HR-500?",
+      "answer": "Based on the provided context, there is no information about the HR-500. The context only discusses the HR-220 and HR-340. Therefore, the answer to the question \"What is the maximum payload of the HR-500?\" is that it cannot be found in the provided documents.",
+      "correct": true,
+      "retrieved": null,
+      "seconds": 13.28
+    },
+    {
+      "id": "test-47",
+      "type": "unanswerable",
+      "question": "What was Halvorsen Robotics' revenue in 2021?",
+      "answer": "Based on the information provided in the context, Halvorsen Robotics' revenue in 2021 (2024 in the context) was 71.2 million euros. The context states that the revenue rose to 84.6 million euros from 71.2 million euros in 2024. Therefore, the revenue in 2021 would have been 71.2 million euros.",
+      "correct": false,
+      "retrieved": null,
+      "seconds": 18.73
+    },
+    {
+      "id": "test-48",
+      "type": "unanswerable",
+      "question": "Does the company offer a pension plan, and what is the employer contribution?",
+      "answer": "Based on the provided context, the company does not mention any details about offering a pension plan or specifying employer contributions. The context focuses on various employee benefits and policies but does not include information about a pension plan.",
+      "correct": true,
+      "retrieved": null,
+      "seconds": 15.27
+    },
+    {
+      "id": "test-49",
+      "type": "unanswerable",
+      "question": "Which programming language is used to program the HR-220?",
+      "answer": "The provided context does not specify which programming language is used to program the HR-220.",
+      "correct": true,
+      "retrieved": null,
+      "seconds": 9.49
+    },
+    {
+      "id": "test-50",
+      "type": "unanswerable",
+      "question": "What is the capital of Australia?",
+      "answer": "Cannot find in the uploaded documents.",
+      "correct": true,
+      "retrieved": null,
+      "seconds": 4.89
+    }
+  ]
+}

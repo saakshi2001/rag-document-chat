@@ -4,11 +4,17 @@ import Login from './pages/Login'
 import Upload from './pages/Upload'
 import Chat from './pages/Chat'
 import ErrorBoundary from './components/ErrorBoundary'
-import { setAuthToken, checkHealth } from './api'
+import { setAuthToken, checkHealth, onSessionExpired } from './api'
 
 export default function App() {
-  const [token, setToken] = useState<string | null>(localStorage.getItem('token'))
+  const [token, setToken] = useState<string | null>(() => {
+    // Attach the saved token before any page makes its first request.
+    const saved = localStorage.getItem('token')
+    setAuthToken(saved)
+    return saved
+  })
   const [health, setHealth] = useState<string>('checking')
+  const [model, setModel] = useState<string | null>(null)
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -23,34 +29,34 @@ export default function App() {
 
   useEffect(() => {
     checkHealth()
-      .then((resp) => setHealth(resp.status))
+      .then((resp) => {
+        setModel(resp.model)
+        setHealth(resp.status === 'healthy' && !resp.llm ? 'no-model' : resp.status)
+      })
       .catch(() => setHealth('offline'))
   }, [])
 
-  const healthLabel =
-    health === 'healthy'
-      ? 'API online'
-      : health === 'unhealthy'
-        ? 'API issue'
-        : health === 'checking'
-          ? 'Checking…'
-          : 'API offline'
-
-  const healthTitle =
-    health === 'healthy'
-      ? 'Backend and database are reachable'
-      : health === 'unhealthy'
-        ? 'Backend responded but database check failed'
-        : health === 'checking'
-          ? 'Checking backend health'
-          : 'Cannot reach the backend API'
+  const [healthLabel, healthTitle] = {
+    healthy: ['Ready', `Answers are written by ${model}`],
+    'no-model': [
+      'Model offline',
+      model
+        ? `The API works, but ${model} is not available, so answers will only show excerpts`
+        : 'No language model is configured, so answers will only show excerpts',
+    ],
+    unhealthy: ['API issue', 'Backend responded but database check failed'],
+    checking: ['Checking…', 'Checking backend health'],
+  }[health] ?? ['API offline', 'Cannot reach the backend API']
 
   const handleLogout = () => {
     setToken(null)
     setAuthToken(null)
     localStorage.removeItem('token')
+    sessionStorage.removeItem('chat')
     navigate('/login')
   }
+
+  useEffect(() => onSessionExpired(handleLogout), [])
 
   return (
     <div className="app-shell">
@@ -89,6 +95,7 @@ export default function App() {
                 <ErrorBoundary title="Login error">
                   <Login
                     onAuth={(t) => {
+                      setAuthToken(t)
                       setToken(t)
                       localStorage.setItem('token', t)
                       navigate('/upload')

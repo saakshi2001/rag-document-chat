@@ -1,7 +1,7 @@
 venv/
 .venv/
-__pycache__/
 .pytest_cache/
+__pycache__/
 env/
 node_modules/
 *.pyc
@@ -10,3 +10,4 @@ data/
 faiss_index.bin
 mapping.npy
 dist/
+backups/

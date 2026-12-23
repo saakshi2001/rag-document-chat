@@ -27,7 +27,7 @@ flowchart TB
     end
 
     subgraph External
-        OpenAI[OpenAI API]
+        Provider[Ollama or any OpenAI-compatible API]
     end
 
     UI -->|REST JSON| Auth
@@ -39,7 +39,7 @@ flowchart TB
     Query --> Redis
     Query --> PG
     Query --> LLM
-    LLM --> OpenAI
+    LLM --> Provider
 ```
 
 ### Separation of concerns
@@ -48,8 +48,9 @@ flowchart TB
 |-------|----------------|
 | **Frontend** | Auth UX, file upload, chat UI, source display, error boundaries |
 | **API (FastAPI)** | Validation, auth, orchestration, caching |
-| **Retrieval (`retrieval.py`)** | Vector search, user/document scoping |
-| **LLM (`llm.py`)** | Prompt construction, OpenAI calls, fallback answers |
+| **Retrieval (`retrieval.py`)** | Hybrid vector + keyword search, user/document scoping |
+| **LLM (`llm.py`)** | Prompt construction, provider calls, fallback answers |
+| **Citations (`citations.py`)** | Matching answer sentences to passages |
 | **RAG (`rag.py`)** | Text extraction, chunking, embedding |
 | **Data** | Postgres for metadata + vectors; Redis for query cache |
 
@@ -63,19 +64,19 @@ This keeps the frontend thin (no business logic) and the backend modular for ind
 
 1. User uploads PDF/TXT via `POST /upload`
 2. Backend validates type/size, extracts text (PyPDF2 for PDF)
-3. Text is split into overlapping chunks (~500 tokens, 50 overlap)
-4. Chunks stored in `document_chunks`; embeddings computed via `all-MiniLM-L6-v2` (384-dim)
+3. Text is split on sentence boundaries into chunks of up to 130 words with about 30 words of overlap, which fits the embedding model's 256-token limit. PDF page numbers are kept
+4. Chunks stored in `document_chunks`; embeddings of "document title: text" computed via `all-MiniLM-L6-v2` (384-dim)
 5. Embeddings stored in **pgvector** column for cosine/L2 search
 
 ### Query pipeline (RAG)
 
 1. User sends question via `POST /query`
 2. Check **Redis cache** (key = user + document scope + query hash)
-3. Embed query → retrieve top-5 chunks via pgvector `<->` operator
+3. Rank chunks by cosine similarity (pgvector `<=>`) and by BM25 keywords, merge the two rankings by reciprocal rank fusion, keep the top 8
 4. Filter by `owner_id` (and optional `document_id`) for multi-tenancy
-5. Build context prompt → call **OpenAI** (or return excerpt fallback)
-6. Return answer + **source citations** (filename, excerpt, score)
-7. Cache result (TTL 5 min)
+5. Build context prompt → call the **LLM** (or return excerpt fallback)
+6. Attach a citation to each sentence and return answer + **sources** (filename, page, passage, score)
+7. Cache result (TTL 5 min; cleared when the user's documents change)
 
 ---
 
@@ -89,7 +90,7 @@ documents
   id, owner_id → users, filename, created_at
 
 document_chunks
-  id, document_id → documents, content, embedding vector(384)
+  id, document_id → documents, content, page, embedding vector(384)
 ```
 
 Indexes: email (unique), foreign keys, pgvector index on `embedding` (can add `ivfflat` / `hnsw` at scale).
@@ -104,10 +105,10 @@ Indexes: email (unique), foreign keys, pgvector index on `embedding` (can add `i
 | DB | PostgreSQL + pgvector | ACID, relational metadata, native vector search |
 | Cache | Redis | Sub-ms lookups for repeated queries |
 | Embeddings | sentence-transformers | Open-source, runs on CPU, no external API for ingest |
-| LLM | OpenAI GPT-3.5/4 | Strong generation; optional via env var |
+| LLM | Qwen2.5 3B via Ollama | Free, local, no key; any OpenAI-compatible API works via env vars |
 | Frontend | React + TypeScript + Vite | Typed API client, fast dev/build |
 
-**Dev fallback:** SQLite + in-memory FAISS (used in unit tests when Postgres unavailable).
+**Dev fallback:** SQLite with embeddings stored in the database and compared in-process (used in unit tests and the accuracy test).
 
 ---
 
@@ -155,6 +156,7 @@ flowchart LR
 | **API** | Stateless FastAPI replicas behind ALB/nginx; sticky sessions not required (JWT) |
 | **Ingest** | Move upload processing to **async workers** (Celery/RQ/SQS); store raw files in S3 |
 | **Embeddings** | Dedicated GPU worker pool or managed embedding API |
+| **Keyword search** | BM25 runs in the API over the user's own chunks; move to Postgres full-text search for libraries beyond a few thousand chunks |
 | **Vector search** | pgvector HNSW indexes; or migrate to Pinecone/Milvus/Qdrant for billion-scale |
 | **Postgres** | Read replicas for document listing; connection pooling (PgBouncer) |
 | **Redis** | Redis Cluster for cache; add rate limiting and session store |
@@ -175,7 +177,7 @@ flowchart LR
 - Error boundaries in React prevent white-screen failures
 - Graceful Redis degradation (cache skipped if unavailable)
 
-**Production additions:** Prometheus metrics, distributed tracing (OpenTelemetry), centralized logs, circuit breakers on OpenAI calls.
+**Production additions:** Prometheus metrics, distributed tracing (OpenTelemetry), centralized logs, circuit breakers on LLM calls.
 
 ---
 
@@ -207,4 +209,4 @@ docker compose up --build
 # Redis:    localhost:6379
 ```
 
-Set `OPENAI_API_KEY` and `SECRET_KEY` in `.env` or shell environment for production use.
+Set `SECRET_KEY` (and `LLM_*` for a hosted model) in `.env` or shell environment for production use.

@@ -43,12 +43,17 @@ services:
       DATABASE_URL: postgresql+psycopg2://rag_user:rag_pass@postgres:5432/rag_db
       REDIS_URL: redis://redis:6379/0
       SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-3.5-turbo}
+      # Default: free local model in Ollama on the host. See README for other providers.
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:3b}
+      LLM_API_KEY: ${LLM_API_KEY:-}
       USE_PG_VECTOR: "1"
       CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./backend/app:/app/app
+      - modelcache:/root/.cache   # embedding model, downloaded on first start
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
   frontend:
@@ -65,3 +70,4 @@ services:
 volumes:
   pgdata:
   redisdata:
+  modelcache:

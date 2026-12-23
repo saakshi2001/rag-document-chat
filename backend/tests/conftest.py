@@ -2,6 +2,7 @@ import os
 
 os.environ["USE_PG_VECTOR"] = "0"
 os.environ.pop("OPENAI_API_KEY", None)
+os.environ["LLM_BASE_URL"] = ""   # no LLM, even if one is running on this machine
 
 import numpy as np
 import pytest
@@ -10,7 +11,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from backend.app import db, models, rag
+from backend.app import db, models
 
 db.engine = create_engine(
     "sqlite:///:memory:",
@@ -60,15 +61,6 @@ def auth_headers(client, test_user_data):
     assert response.status_code == 200
     token = response.json()["access_token"]
     return {"Authorization": f"Bearer {token}"}
-
-
-@pytest.fixture(autouse=True)
-def reset_rag_index():
-    rag._index = None
-    rag._id_map = []
-    yield
-    rag._index = None
-    rag._id_map = []
 
 
 @pytest.fixture(autouse=True)

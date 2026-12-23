@@ -1,0 +1,35 @@
+Equipment Service Agreement
+Agreement number SA-2025-0817
+
+Parties
+This agreement is made on 12 May 2025 between Halvorsen Robotics, the Provider, and Brightwell Foods Limited, the Customer. It covers the maintenance of nine HR-220 arms and four HR-340 arms installed at the Customer's plant at Kettering.
+
+1. Term
+The agreement starts on 1 June 2025 and runs for an initial term of three years. After the initial term it renews automatically for periods of twelve months unless either party gives written notice at least 90 days before the end of the current period.
+
+2. Fees and payment
+The annual fee is 58,400 pounds, excluding value added tax, invoiced in four equal quarterly instalments in advance. Invoices are payable within 30 days. Interest on late payment is charged at 4 percent a year above the Bank of England base rate. The fee may be increased once a year on the anniversary of the start date by no more than the lower of 5 percent and the change in the consumer price index. Work outside the scope of this agreement is charged at 135 pounds per hour with a minimum charge of two hours.
+
+3. Scheduled maintenance
+The Provider makes four scheduled visits a year, one in each quarter. The Customer must give access to the equipment for up to eight hours per visit. If the Customer cancels a visit with less than five working days' notice, a charge of 600 pounds applies. Consumables such as air filters, grease and encoder batteries are included in the annual fee. Grippers and other tooling are not covered.
+
+4. Fault response
+Faults are graded by priority. Priority 1 means that production has stopped: the Provider responds by telephone within 30 minutes and has an engineer on site within 6 hours. Priority 2 means that production is reduced: telephone response is within 2 hours and an engineer is on site by the end of the next working day. Priority 3 covers all other faults: response is within one working day and a visit is arranged within ten working days. Priority 1 cover is available at all hours. Priority 2 and 3 cover applies from 08:00 to 17:30 on working days.
+
+5. Service credits
+The Provider commits to equipment availability of 97.5 percent in each quarter. For each full percentage point below that level, the Customer receives a credit of 3 percent of the quarterly fee, up to a limit of 15 percent of the quarterly fee. Missed priority 1 response times earn a credit of 400 pounds for each occurrence. Credits are the Customer's only financial remedy for missed service levels.
+
+6. Customer duties
+The Customer will carry out the weekly cleaning and monthly checks described in the manuals, keep records of them for 24 months, and make sure that operators have completed the Provider's one-day training course. The Customer will name a site contact; at signature this is Oliver Tranter, plant engineering manager.
+
+7. Liability
+Neither party limits its liability for death or personal injury caused by negligence. Otherwise, each party's total liability in any contract year is limited to 150 percent of the annual fee. Neither party is liable for loss of profit or for indirect loss.
+
+8. Confidentiality and data
+Each party keeps the other's confidential information secret during the agreement and for five years afterwards. The Provider may collect diagnostic data from the arms and use it to improve its products, provided that the Customer cannot be identified from it.
+
+9. Termination
+Either party may end the agreement if the other commits a serious breach and does not put it right within 28 days of written notice. The Customer may also end the agreement without cause after the first twelve months by giving six months' notice and paying a termination fee equal to 20 percent of the fees remaining in the initial term. On termination the Provider returns any keys and access cards within seven days.
+
+10. Law and disputes
+The agreement is governed by the law of England and Wales. Disputes go first to the senior managers of both parties, who have 21 days to resolve them, and then to mediation before any court action is started.

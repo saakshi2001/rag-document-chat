@@ -1,0 +1,34 @@
+HR-340 Collaborative Robot Arm
+Operation and Maintenance Manual, revision B
+
+1. Product overview
+The HR-340 is a six-axis collaborative robot arm intended for palletising, packaging and heavier machine tending. It is the larger companion to the HR-220 and uses the same programming environment, so programs can be transferred between the two after the reach limits have been checked. The arm is supplied with the C4 controller cabinet and a teach pendant with a 10-inch touchscreen.
+
+2. Technical data
+Maximum payload is 14 kg including the gripper. Reach is 1,350 mm measured from the centre of joint 1. Repeatability is plus or minus 0.05 mm. The arm weighs 41 kg without the controller. Maximum tool speed is 2.0 metres per second in collaborative mode. The protection rating is IP65. Permitted ambient temperature in operation is 0 to 50 degrees Celsius. Typical power consumption is 520 W. Noise level is below 68 dB at one metre.
+
+3. Installation
+Mount the arm on a level, rigid surface that can bear at least five times the weight of the arm. Fix the base with six M10 bolts of grade 10.9, tightened to 52 Nm. The arm may be mounted on a floor or a ceiling. Wall mounting is not permitted for this model. Leave 150 mm of clearance around the controller cabinet for ventilation. The controller requires a single-phase supply of 200 to 240 V and a 16 A fuse. A residual current device is required where local rules call for one.
+
+4. First start
+Release the emergency stop button by turning it clockwise. Press and hold the power button for three seconds. The status light turns from white to blue when the system has booted, which takes about 75 seconds. Change the factory safety code when the pendant asks for it. Run the joint calibration routine after installation and whenever the arm has been moved. Calibration takes about eleven minutes and nobody may stand within reach of the arm while it runs.
+
+5. Status light
+The status light uses the same colours as the HR-220, with one addition: flashing blue means that the arm is waiting for a signal from an external conveyor.
+
+6. Error codes
+E101: joint temperature too high. Let the arm cool for 35 minutes and check that the program does not exceed the rated duty cycle.
+E114: communication with the teach pendant lost. Check the pendant cable and connector for damage.
+E127: payload mismatch. The measured load differs from the configured load by more than 1.2 kg. Correct the payload value in the tool settings.
+E133: brake test failed. Do not operate the arm. Contact service.
+E161: conveyor signal timeout. No signal arrived from the conveyor within 90 seconds. Check the input wiring on terminal block X7.
+E170: cooling fan failure in the controller. Stop the arm and replace the fan, part number V-4410.
+
+7. Routine maintenance
+Every week, wipe the arm with a damp cloth. The IP65 rating allows low-pressure water cleaning of the arm, but never of the controller. Every month, inspect the cables for wear and test the emergency stop. Every three months, check the torque of the base bolts. Every six months, replace the controller air filter, part number F-3405. Joint grease is replaced every 8,000 operating hours or every two years, whichever comes first, using Kluber type 46 grease. The brake test runs automatically every 24 hours of powered operation and takes 65 seconds.
+
+8. Transport and storage
+Move the arm to the transport position from the pendant menu before removing the base bolts. The arm must be lifted with a hoist attached to the marked lifting eye; it must not be lifted by hand. Store the arm in its original packaging at minus 20 to 55 degrees Celsius and at a relative humidity below 75 percent.
+
+9. Warranty and service
+The warranty period is 36 months from delivery or 12,000 operating hours, whichever comes first. The warranty is void if the arm has been opened by anyone other than a certified technician or operated above the rated payload. An extended warranty of a further 24 months can be bought within 90 days of delivery. Service contact details are the same as for the HR-220.

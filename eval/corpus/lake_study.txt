@@ -1,0 +1,29 @@
+Seasonal Oxygen Decline and Algal Growth in Lake Verrin: Results of a Three-Year Monitoring Programme
+Report of the Verrin Catchment Partnership, 2024
+
+Summary
+Lake Verrin is a small upland lake that has suffered repeated late-summer algal blooms since 2015. Between January 2021 and December 2023 we measured water quality at five stations. We found that oxygen in the deep basin fell below 2 milligrams per litre for an average of 47 days each summer, and that phosphorus released from the lake sediment, not farm runoff, was the largest source of phosphorus during the bloom season. We recommend sediment treatment ahead of further restrictions on farming.
+
+Study area
+The lake has a surface area of 3.8 square kilometres, a maximum depth of 31 metres and a mean depth of 11 metres. Water stays in the lake for an average of 1.7 years. The catchment covers 64 square kilometres, of which 52 percent is pasture, 29 percent is forest, 12 percent is moorland and 7 percent is built-up land. The main inflow is the River Asker, which supplies about 70 percent of the water. The village of Lower Verrin, with some 2,300 residents, discharges treated wastewater into the river above the lake.
+
+Methods
+Samples were taken every two weeks from April to October and once a month from November to March. Station V1 is at the river mouth, V2 and V3 are in the shallow northern bay, V4 is over the deep basin and V5 is at the outflow. At each station we recorded temperature, dissolved oxygen, pH and water clarity, and collected water for analysis of total phosphorus, nitrate and chlorophyll. Clarity was measured with a Secchi disc. Sediment cores were taken at V4 in March and September of each year and incubated for 21 days to estimate phosphorus release. In total 412 water samples and 36 sediment cores were analysed. Samples were analysed at the Kestrel Laboratory in Dunmere.
+
+Results: oxygen
+The lake formed a warm surface layer from late May to early October. Oxygen in the deep basin declined through June and fell below 2 milligrams per litre in mid-July in every year. The low-oxygen period lasted 39 days in 2021, 44 days in 2022 and 58 days in 2023. The longest period came in the year with the warmest summer, when mean surface temperature in July was 21.4 degrees Celsius.
+
+Results: phosphorus
+Mean total phosphorus over the whole study was 38 micrograms per litre, above the target of 20 micrograms per litre for this type of lake. During the bloom season from July to September, sediment release contributed 58 percent of the phosphorus load, the River Asker 31 percent, wastewater 8 percent and rainfall 3 percent. In winter the pattern reversed and the river supplied 74 percent of the load.
+
+Results: algae
+Chlorophyll peaked in late August each year. The highest value, 67 micrograms per litre, was recorded at station V3 on 29 August 2023. The dominant organism during blooms was the cyanobacterium Dolichospermum. Toxin levels exceeded the bathing guideline on six sampling dates, all of them in 2022 and 2023, and the bathing beach was closed for a total of 33 days. Water clarity fell to 0.9 metres during blooms, compared with a yearly mean of 2.8 metres.
+
+Discussion
+The results suggest that phosphorus stored in the sediment over past decades now drives the blooms. Farm runoff has already fallen: river phosphorus was 41 percent lower than in a 2004 survey, following fencing of the river banks and changes to manure spreading. Further cuts in runoff would help in the long run but would be unlikely to stop blooms within ten years. The study has limits. Sediment cores came from a single station, and one oxygen logger failed for 16 days in June 2022, so values for that period were estimated by interpolation.
+
+Recommendations
+First, treat the deep basin with a phosphorus-binding clay, at an estimated cost of 640,000 pounds. Second, upgrade the wastewater works at Lower Verrin by 2028. Third, continue monitoring for at least five years after treatment. Fourth, set up a public warning system for toxin levels at the bathing beach. We considered pumping oxygen into the deep basin but do not recommend it, because the yearly running cost of 95,000 pounds would continue indefinitely.
+
+Funding and acknowledgements
+The programme cost 385,000 pounds, funded by the Upland Waters Trust and the county council. We thank the volunteers of the Verrin Angling Club, who collected winter samples. The lead author is Dr Priya Raman.

@@ -57,15 +57,21 @@ class SourceCitation(BaseModel):
     document_id: int
     filename: str
     excerpt: str
+    content: Optional[str] = None
+    page: Optional[int] = None
     score: Optional[float] = None
 
 
 class QueryResponse(BaseModel):
     answer: str
     sources: List[SourceCitation] = []
+    # False when the documents did not contain the answer, or no LLM was available to write one.
+    answered: bool = True
 
 
 class HealthResponse(BaseModel):
     status: str
     database: bool
     redis: bool
+    llm: bool = False
+    model: Optional[str] = None

@@ -1,82 +1,89 @@
+"""Text extraction, chunking and embedding."""
 import os
-from typing import List, Tuple
-import tempfile
+import re
+from dataclasses import dataclass
+from typing import List, Optional
+
 import numpy as np
-import faiss
 from PyPDF2 import PdfReader
+from sentence_transformers import SentenceTransformer
 
 MODEL_NAME = os.environ.get("EMBED_MODEL", "all-MiniLM-L6-v2")
-_embedder = None
-_index = None
-_id_map = []
+_embedder = SentenceTransformer(MODEL_NAME)
+
+PAGE_BREAK = "\f"
+# The embedding model ignores everything past 256 tokens, so a chunk (plus its title) must fit in that.
+CHUNK_WORDS = 130
+OVERLAP_WORDS = 30
 
 
-def _get_embedder():
-    """Lazily load the sentence-transformers model on first use.
-
-    Importing/instantiating the model is expensive (pulls in torch and
-    downloads weights), so we defer it until an embedding is actually
-    requested. This keeps process startup fast and lets callers that mock
-    out embedding (e.g. tests) avoid the heavy dependency entirely.
-    """
-    global _embedder
-    if _embedder is None:
-        from sentence_transformers import SentenceTransformer
-
-        _embedder = SentenceTransformer(MODEL_NAME)
-    return _embedder
+@dataclass
+class Chunk:
+    content: str
+    page: Optional[int] = None   # 1-based; None when the source has no pages
 
 
 def extract_text_from_pdf(file_path: str) -> str:
+    """Return the text of every page, separated by form feeds so chunks can keep page numbers."""
     reader = PdfReader(file_path)
-    texts = []
-    for p in reader.pages:
-        texts.append(p.extract_text() or "")
-    return "\n".join(texts)
+    return PAGE_BREAK.join(page.extract_text() or "" for page in reader.pages)
 
 
-def chunk_text(text: str, chunk_size: int = 500, overlap: int = 50) -> List[str]:
-    tokens = text.split()
-    chunks = []
-    i = 0
-    while i < len(tokens):
-        chunk = tokens[i:i+chunk_size]
-        chunks.append(" ".join(chunk))
-        i += chunk_size - overlap
+def _sentences(text: str) -> List[str]:
+    pieces: List[str] = []
+    for block in re.split(r"\n\s*\n", text):
+        for sentence in re.split(r"(?<=[.!?])\s+(?=[\"'(\[]?[A-Z0-9])", " ".join(block.split())):
+            words = sentence.split()
+            # Tables and code can run on without punctuation; cut those to size.
+            for i in range(0, len(words), CHUNK_WORDS):
+                pieces.append(" ".join(words[i:i + CHUNK_WORDS]))
+    return pieces
+
+
+def chunk_document(text: str, chunk_words: int = CHUNK_WORDS, overlap_words: int = OVERLAP_WORDS) -> List[Chunk]:
+    """Pack whole sentences into chunks, repeating the last few so facts are not cut at a boundary."""
+    pages = text.split(PAGE_BREAK)
+    units = [
+        (sentence, number if len(pages) > 1 else None)
+        for number, page in enumerate(pages, 1)
+        for sentence in _sentences(page)
+    ]
+    chunks: List[Chunk] = []
+    current: list = []
+
+    def size(items):
+        return sum(len(sentence.split()) for sentence, _ in items)
+
+    def flush(items):
+        chunks.append(Chunk(" ".join(sentence for sentence, _ in items), items[0][1]))
+
+    for unit in units:
+        if current and size(current) + size([unit]) > chunk_words:
+            flush(current)
+            tail: list = []
+            for previous in reversed(current):
+                if size(tail) + size([previous]) > overlap_words:
+                    break
+                tail.insert(0, previous)
+            current = tail if size(tail) + size([unit]) <= chunk_words else []
+        current.append(unit)
+    if current:
+        flush(current)
     return chunks
 
 
-def init_index(dim: int):
-    global _index, _id_map
-    if _index is None:
-        _index = faiss.IndexFlatL2(dim)
-        _id_map = []
+def title_from_filename(filename: str) -> str:
+    return re.sub(r"[_\-.\s]+", " ", os.path.splitext(filename)[0]).strip()
 
 
-def embed_texts(texts: List[str]) -> List[np.ndarray]:
-    return _get_embedder().encode(texts, convert_to_numpy=True)
+def with_title(filename: str, content: str) -> str:
+    """Text to index: a passage alone often does not say which document or product it is about."""
+    return f"{title_from_filename(filename)}: {content}"
 
 
-def add_chunks_to_index(chunk_texts: List[str], chunk_ids: List[int]):
-    global _index, _id_map
-    embs = embed_texts(chunk_texts)
-    if _index is None:
-        init_index(embs.shape[1])
-    _index.add(embs)
-    _id_map.extend(chunk_ids)
+def embed_texts(texts: List[str]) -> np.ndarray:
+    return _embedder.encode(texts, convert_to_numpy=True)
 
 
-def embed_single(text: str):
-    arr = _get_embedder().encode([text], convert_to_numpy=True)
-    return arr[0]
-
-
-def query_index(query: str, top_k: int = 5) -> List[Tuple[int, float]]:
-    q_emb = embed_texts([query])[0]
-    D, I = _index.search(np.array([q_emb]), top_k)
-    results = []
-    for score, idx in zip(D[0], I[0]):
-        if idx < 0 or idx >= len(_id_map):
-            continue
-        results.append((int(_id_map[idx]), float(score)))
-    return results
+def embed_single(text: str) -> np.ndarray:
+    return embed_texts([text])[0]

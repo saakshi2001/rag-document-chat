@@ -60,3 +60,16 @@ def set_cached(key: str, value: dict, ttl: int = 300) -> None:
         client.set(key, json.dumps(value), ex=ttl)
     except Exception as exc:
         logger.warning("Redis set failed: %s", exc)
+
+
+def clear_user(user_id: int) -> None:
+    """Drop a user's cached answers; they are out of date once the user's documents change."""
+    client = get_redis()
+    if client is None:
+        return
+    try:
+        keys = list(client.scan_iter(match=f"query:{user_id}:*"))
+        if keys:
+            client.delete(*keys)
+    except Exception as exc:
+        logger.warning("Redis clear failed: %s", exc)

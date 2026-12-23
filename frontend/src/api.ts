@@ -12,17 +12,29 @@ export interface SourceCitation {
   document_id: number
   filename: string
   excerpt: string
+  content?: string | null
+  page?: number | null
   score?: number | null
 }
 
 export interface QueryResult {
   answer: string
   sources: SourceCitation[]
+  answered: boolean
 }
 
 const API = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000',
 })
+
+/** Run a callback when a signed-in request is rejected, i.e. the session has expired. */
+export function onSessionExpired(callback: () => void) {
+  const id = API.interceptors.response.use(undefined, (error) => {
+    if (error?.response?.status === 401 && error.config?.headers?.Authorization) callback()
+    return Promise.reject(error)
+  })
+  return () => API.interceptors.response.eject(id)
+}
 
 export function setAuthToken(token: string | null) {
   if (token) {
@@ -73,7 +85,13 @@ export async function query(q: string, documentIds?: number[]): Promise<QueryRes
 
 export async function checkHealth() {
   const resp = await API.get('/health')
-  return resp.data as { status: string; database: boolean; redis: boolean }
+  return resp.data as {
+    status: string
+    database: boolean
+    redis: boolean
+    llm: boolean
+    model: string | null
+  }
 }
 
 export default API

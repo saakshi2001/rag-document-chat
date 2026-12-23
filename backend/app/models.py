@@ -33,6 +33,7 @@ class DocumentChunk(Base):
     content = Column(Text, nullable=False)
     start_pos = Column(Integer, nullable=True)
     end_pos = Column(Integer, nullable=True)
+    page = Column(Integer, nullable=True)
     # embedding: uses pgvector.Vector when running against Postgres with the extension available
     if Vector is not None:
         embedding = Column(Vector(384), nullable=True)
